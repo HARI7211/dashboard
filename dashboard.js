@@ -558,7 +558,7 @@ function renderKPI(da,V,n){
    '</div>';};
  document.getElementById("splitBox").innerHTML='<div>'+blk(kr,"한국인")+'</div><div>'+blk(fr,"외국인")+'</div>';
 
- const B=75;
+ const B=75,hasFR=V.some(r=>r.track==="FR");
  let gp=[["직무 전문역량","J"],["팀핏·인성","O"],["AI·데이터","D"],["검증된 경험","E"],["성장산업","I"],["전형 대응력","H"],["직무 소통","C"],["학습 민첩","L"],["리텐션","R"],["객관 실적","Obj"]];
  if(hasFR)gp=gp.concat([["한국어 (외)","K"],["비자 (외)","V"],["문화 적응 (외)","A"]]);
  document.getElementById("gapBars").innerHTML=gp.map(([nm,k])=>{const v=da[k],df=Math.max(0,B-v);
