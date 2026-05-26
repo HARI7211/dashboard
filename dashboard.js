@@ -82,47 +82,56 @@ if (IS_APPS) {
  * 매핑 사전
  * ============================================================ */
 const MAP=[
+ ["consent_pi",["개인정보 수집"]],
  ["track",["구분","국적","track","nationality"]],
- ["id",["식별","코드","학번","이름","성명","name"]],
- ["school",["학교","대학"]],
- ["major",["전공"]],
- ["year",["학년","졸업"]],
- ["jobRole",["희망직무","희망 직무","직무"]],
- ["industry",["희망산업","희망 산업","산업"]],
+ ["id",["식별","학번","성명","name"]],
+ ["kakao",["카카오톡","연락받을","kakaotalk","phone number"]],
+ ["school",["학교명","school"]],
+ ["dept",["학과명","department name"]],
+ ["major",["전공계열","field of major"]],
+ ["gradyear",["졸업예정연도","graduation year","expected graduation"]],
+ ["year",["학년","year / degree","degree program"]],
+ ["jobRole",["희망 직무","target job"]],
+ ["industry",["희망 산업","target industry"]],
  ["gpa",["학점","gpa"]],
  ["eng",["영어 공인","toeic","어학점수"]],
- ["ach",["보유한 주요 실적","주요 실적","보유 실적"]],
- ["url",["github","포트폴리오 /","포트폴리오 url"]],
- ["intern_d",["가장 주요한 실무","주요한 실무 경험"]],
- ["J1",["직무 핵심","핵심역량","직무역량 자기"]],
- ["J2",["직무 관련 프로젝트","프로젝트 보유"]],
- ["J3",["자격·인증","자격 인증","인증 수"]],
- ["O1",["팀 협업","협업 빈도"]],
- ["O2",["갈등","이견","조율"]],
- ["O3",["책임","마감 준수","완수"]],
- ["rT",["혼자 작업","혼자 일"]],
- ["D1",["AI 도구","ai도구","AI 활용 빈도"]],
- ["D2",["데이터 분석","정량"]],
- ["D3",["재구성","비판"]],
- ["rD",["AI 없이","직접 푸는"]],
- ["E1",["개월","현장실습","실무 경험 개월"]],
- ["E2",["실무 성과","산출물"]],
- ["I1",["산업 준비","목표 산업 준비","준비도"]],
- ["I2",["동향","이해도"]],
- ["H1",["인적성","직무적성","gsat","적성검사"]],
- ["H2",["코딩테스트","코테","실무과제","포트폴리오 심사"]],
- ["H3",["자소서","자기소개","면접","ai면접"]],
- ["C1",["보고","문서작성","발표","커뮤니케이션"]],
- ["L1",["습득 속도","학습 민첩","민첩"]],
- ["R1",["근속","조직 기여","기여 의지"]],
- ["rE",["마감 임박","마감이 임박"]],
- ["rR",["이직 의향","이직할 의향"]],
- ["G1",["외국어 업무","영어 업무","외국어(영어"]],
- ["K1",["topik","토픽","한국어 능력","한국어급"]],
- ["K2",["한국어 비즈니스","한국어 커뮤니","비즈니스 커뮤니"]],
- ["V1",["체류자격","현재 비자","체류"]],
- ["V2",["비자 전환","전환 계획","요건 이해"]],
- ["A1",["조직문화 적응","문화 적응","기업 문화"]],
+ ["ach",["보유한 주요 실적","major achievements"]],
+ ["url",["github","포트폴리오","portfolio"]],
+ ["intern_d",["가장 주요한 실무","most notable work"]],
+ ["J1",["직무 핵심","core job competency"]],
+ ["J2",["직무 관련 프로젝트","number of related projects"]],
+ ["J3",["자격·인증","related certifications"]],
+ ["O1",["팀 협업","team collaboration"]],
+ ["O2",["갈등","disagreement","conflict"]],
+ ["O3",["책임 완수","responsibility","deadline adherence"]],
+ ["rT",["혼자 작업","working alone"]],
+ ["D1",["ai 도구","ai tools for work"]],
+ ["D2",["데이터 분석","data analysis"]],
+ ["D3",["재구성","critically refining"]],
+ ["rD",["ai 없이","without ai"]],
+ ["E1",["인턴·현장실습","internship & field"]],
+ ["E2",["실무 성과","quantifiable work"]],
+ ["I1",["목표 산업 직무 준비","산업 준비","readiness for target"]],
+ ["I2",["목표 산업 동향","산업 동향","understanding of industry"]],
+ ["H1",["인적성","aptitude test","gsat"]],
+ ["H2",["코딩테스트","coding test"]],
+ ["H3",["자기소개서","자소서","cover letter"]],
+ ["C1",["직무 커뮤니케이션","work communication"]],
+ ["L1",["학습 민첩","speed of learning"]],
+ ["R1",["조직 기여","근속","commitment to contribute"]],
+ ["rE",["마감이 임박","deadline is near"]],
+ ["rR",["이직할 의향","switch jobs"]],
+ ["G1",["외국어(영어","foreign language at work"]],
+ ["target_t",["취업 목표 시점","job search target","target timeline"]],
+ ["school_sat",["학교 취업지원 서비스","school career services"]],
+ ["source",["설문을 어떻게 알게","learn about this survey"]],
+ ["consent_school",["학교 취업지원처와 공유","share with school career"]],
+ ["consent_corp",["채용 정보가 있을 경우","share with hiring"]],
+ ["K1",["topik","한국어 능력"]],
+ ["K2",["한국어 비즈니스","business communication"]],
+ ["V1",["체류자격","residency status"]],
+ ["V2",["비자 전환","visa conversion"]],
+ ["A1",["조직문화 적응","adapting to korean"]],
  ["ts",["타임","timestamp","time"]]
 ];
 
@@ -133,7 +142,7 @@ const WK={
  FR:{J:14,O:9,D:10,E:8,I:7,H:7,C:3,L:2,R:2,Obj:13,K:10,V:10,A:5}
 };
 
-let RAW=[],ROWS=[],COLMAP={},timer=null,lastCount=0,trkFilter="all",relFilter="all";
+let RAW=[],ROWS=[],COLMAP={},timer=null,lastCount=0,trkFilter="all",relFilter="all",sourceFilter="all",consentFilter="all";
 
 function parseD(t){t=t.replace(/\r/g,"").trim();if(!t)return[];const d=t.split("\n")[0].includes("\t")?"\t":",";
  const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
@@ -270,11 +279,19 @@ function score(r){
 
  return {
    id:(g("id")||"익명").toString().trim()||"익명",
+   kakao:(g("kakao")||"").toString().trim(),
    school:(g("school")||"-").toString().trim(),
+   dept:(g("dept")||"").toString().trim(),
    major:(g("major")||"미지정").toString().trim(),
    year:(g("year")||"미지정").toString().trim(),
+   gradyear:(g("gradyear")||"").toString().trim(),
    role:(g("jobRole")||"-").toString().trim(),
    industry:ind(g("industry")),track,ax,
+   target_t:(g("target_t")||"").toString().trim(),
+   school_sat:(()=>{const s=lk(g("school_sat"));return isNaN(s)?null:Math.round(s);})(),
+   source:(g("source")||"").toString().trim(),
+   consent_school:/동의함|i agree/i.test((g("consent_school")||"").toString()),
+   consent_corp:/동의함|i agree/i.test((g("consent_corp")||"").toString()),
    J:Math.round(J),O:Math.round(O),D:Math.round(D),E:Math.round(E),I:Math.round(I),
    H:Math.round(H),C:Math.round(C),L:Math.round(L),R:Math.round(R),Obj:Math.round(Obj),
    K:Math.round(K),V:Math.round(V),A:Math.round(A),
@@ -288,6 +305,20 @@ function score(r){
 function view(){
  let v=trkFilter==="all"?ROWS:ROWS.filter(r=>r.track===trkFilter);
  if(relFilter==="high")v=v.filter(r=>r.relBand===0);
+ if(sourceFilter!=="all"){
+   v=v.filter(r=>{
+     if(!r.source)return false;
+     if(sourceFilter==="GTF")return /GTF/i.test(r.source);
+     if(sourceFilter==="school")return /학교 공지|school announcement/i.test(r.source);
+     if(sourceFilter==="SNS")return /SNS|social/i.test(r.source);
+     if(sourceFilter==="kakao")return /카카오톡 채널|kakao/i.test(r.source);
+     if(sourceFilter==="referral")return /지인|friend|교수|faculty/i.test(r.source);
+     return true;
+   });
+ }
+ if(consentFilter==="school")v=v.filter(r=>r.consent_school);
+ if(consentFilter==="corp")v=v.filter(r=>r.consent_corp);
+ if(consentFilter==="both")v=v.filter(r=>r.consent_school&&r.consent_corp);
  return v;
 }
 function cls(v){return v>=80?"hi":v>=55?"mid":"lo";}
@@ -332,20 +363,28 @@ function render(){
 
  const rk=[...V].sort((a,b)=>b.eff-a.eff);
  const lowNames={J:"직무",O:"팀핏",D:"AI",E:"경험",I:"산업",H:"전형",C:"소통",L:"학습",R:"리텐션",Obj:"객관실적",K:"한국어",V:"비자",A:"문화"};
+ const srcShort=(s)=>{if(!s)return'-';if(/GTF/i.test(s))return'GTF';if(/학교 공지|school announcement/i.test(s))return'학교';if(/SNS|social/i.test(s))return'SNS';if(/카카오톡 채널|kakao/i.test(s))return'카톡';if(/지인|friend/i.test(s))return'지인';if(/교수|faculty/i.test(s))return'교수';return'기타';};
+ const srcColor=(s)=>{const sh=srcShort(s);return{'GTF':'#b07a24','학교':'#34506b','SNS':'#9c3b30','카톡':'#1f6f63','지인':'#6c6354','교수':'#1d2733'}[sh]||'#8a8170';};
  document.getElementById("rankWrap").innerHTML=
-  '<table><thead><tr><th>#</th><th>식별</th><th>트랙</th><th>학교</th><th>직무</th><th>산업</th><th>적합도</th><th>등급</th><th>신뢰도</th><th>프로파일</th><th>약점·플래그</th></tr></thead><tbody>'+
+  '<table><thead><tr><th>#</th><th>식별</th><th>연락처</th><th>트랙</th><th>학교·학과</th><th>직무</th><th>산업</th><th>적합도</th><th>등급</th><th>신뢰도</th><th>유입</th><th>동의</th><th>프로파일</th><th>약점·플래그</th></tr></thead><tbody>'+
   rk.map((r,i)=>{
    const keys=r.track==="FR"?["J","O","D","E","I","H","C","L","R","Obj","K","V","A"]:["J","O","D","E","I","H","C","L","R","Obj"];
    const bars=keys.map(k=>'<i class="'+cls(r[k])+'" style="height:'+Math.max(3,r[k]/100*24)+'px"></i>').join("");
    const lows=keys.filter(k=>r[k]<55).map(k=>lowNames[k]);
    const fl=r.flags.map(f=>'<span class="flag">'+f+'</span>').join(" ");
    const penalty=r.relPenalty>0.5?'<span class="score-adj">▼ '+r.relPenalty.toFixed(1)+' (신뢰도)</span>':'';
+   const sch=r.school+(r.dept?' <small style="color:var(--mute);font-size:10px">· '+r.dept+'</small>':'');
+   const kk=r.kakao?'<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:var(--ink-2)">'+r.kakao+'</span>':'<span style="color:var(--mute);font-size:11px">-</span>';
+   const src=r.source?'<span style="font-size:10px;font-weight:700;color:#fff;background:'+srcColor(r.source)+';padding:2px 7px;white-space:nowrap">'+srcShort(r.source)+'</span>':'<span style="color:var(--mute);font-size:10px">-</span>';
+   const cons=(r.consent_school?'<span title="학교 공유 동의" style="display:inline-block;font-size:9.5px;font-weight:800;color:#0e4a3d;background:#d6efe7;padding:1px 4px;margin:1px">학</span>':'')+(r.consent_corp?'<span title="기업 매칭 동의" style="display:inline-block;font-size:9.5px;font-weight:800;color:#6e4f17;background:#f3e9d2;padding:1px 4px;margin:1px">기</span>':'')||'<span style="color:var(--mute);font-size:10px">-</span>';
    return '<tr><td class="rank '+(i<3?'top':'')+'">'+(i+1)+'</td><td><b>'+r.id+'</b></td>'+
+    '<td>'+kk+'</td>'+
     '<td><span class="trk '+(r.track==='KR'?'kr':'fr')+'">'+(r.track==='KR'?'한국인':'외국인')+'</span></td>'+
-    '<td style="color:var(--mute)">'+r.school+'</td><td>'+r.role+'</td><td><span class="tag">'+r.industry+'</span></td>'+
+    '<td style="color:var(--mute)">'+sch+'</td><td>'+r.role+'</td><td><span class="tag">'+r.industry+'</span></td>'+
     '<td class="score-cell">'+r.eff.toFixed(1)+penalty+'</td>'+
     '<td><span class="band b'+r.band+'">'+BANDN[r.band]+'</span></td>'+
     '<td><span class="rel r'+r.relBand+'">'+RELN[r.relBand]+' '+r.reliability+'</span></td>'+
+    '<td>'+src+'</td><td>'+cons+'</td>'+
     '<td><div class="mini">'+bars+'</div></td>'+
     '<td>'+(lows.length?'<span class="wk">'+lows.join(" · ")+'</span> ':'')+(fl||(lows.length?'':'<span style="color:var(--teal);font-size:11px">없음</span>'))+'</td></tr>';
   }).join("")+'</tbody></table>';
@@ -801,5 +840,41 @@ document.querySelectorAll('.bcard').forEach(c=>c.onclick=()=>showBand(+c.dataset
 document.getElementById('mClose').onclick=()=>document.getElementById('bandModal').classList.remove('show');
 document.getElementById('bandModal').onclick=(e)=>{if(e.target.id==='bandModal')document.getElementById('bandModal').classList.remove('show');};
 document.addEventListener('keydown',(e)=>{if(e.key==='Escape')document.getElementById('bandModal').classList.remove('show');});
+
+/* 영업 필터 UI 동적 삽입 (유입 채널 + 동의 여부) */
+(function injectSalesFilters(){
+  var trkSeg=document.getElementById('trkSeg');
+  if(!trkSeg||!trkSeg.parentNode)return;
+  if(document.getElementById('srcSeg'))return;
+
+  var srcSeg=document.createElement('div');
+  srcSeg.className='seg';srcSeg.id='srcSeg';srcSeg.title='유입 채널 필터';
+  srcSeg.innerHTML=
+    '<button data-src="all" class="on">유입 전체</button>'+
+    '<button data-src="GTF">GTF</button>'+
+    '<button data-src="school">학교</button>'+
+    '<button data-src="SNS">SNS</button>'+
+    '<button data-src="kakao">카톡</button>'+
+    '<button data-src="referral">지인·교수</button>';
+  trkSeg.parentNode.insertBefore(srcSeg,trkSeg.nextSibling);
+
+  var consSeg=document.createElement('div');
+  consSeg.className='seg';consSeg.id='consSeg';consSeg.title='동의 여부 필터';
+  consSeg.innerHTML=
+    '<button data-cons="all" class="on">동의 전체</button>'+
+    '<button data-cons="school">학교 공유</button>'+
+    '<button data-cons="corp">기업 매칭</button>'+
+    '<button data-cons="both">학교+기업</button>';
+  srcSeg.parentNode.insertBefore(consSeg,srcSeg.nextSibling);
+
+  srcSeg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    srcSeg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');sourceFilter=b.dataset.src;render();
+  });
+  consSeg.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+    consSeg.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');consentFilter=b.dataset.cons;render();
+  });
+})();
 
 render();
