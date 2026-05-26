@@ -17,13 +17,9 @@ function setAppsStatus(kind, text) {
 }
 
 function appsLoadData(){
-  if (typeof ingest !== 'function' || typeof sample !== 'function') {
+  if (typeof ingest !== 'function') {
     setTimeout(appsLoadData, 200);
     return;
-  }
-  if (!__sampleShown) {
-    try { sample(); __sampleShown = true; } catch(e){}
-    setAppsStatus('loading', '샘플 데이터 표시 중 · 실제 응답 가져오는 중');
   }
   google.script.run
     .withSuccessHandler(function(csv){
@@ -31,13 +27,16 @@ function appsLoadData(){
         var lines = csv.split('\n').filter(function(l){return l.trim();});
         if (lines.length >= 2) {
           ingest(csv);
-          __sampleShown = false;
           var n = (typeof ROWS !== 'undefined' && ROWS) ? ROWS.length : 0;
           setAppsStatus('ok', '실제 응답 표시 중 · ' + n + '건 · 20초마다 자동 갱신');
           return;
         }
       }
-      setAppsStatus('loading', '샘플 데이터 표시 중 · 응답 들어오면 자동 전환 · 20초마다 확인');
+      if (typeof ROWS !== 'undefined') ROWS = [];
+      if (typeof RAW !== 'undefined') RAW = [];
+      if (typeof lastCount !== 'undefined') lastCount = 0;
+      if (typeof render === 'function') render();
+      setAppsStatus('loading', '응답 대기 중 · 폼 제출되면 자동 표시 · 20초마다 확인');
     })
     .withFailureHandler(function(err){
       setAppsStatus('err', '연결 오류');
